@@ -1,108 +1,212 @@
+
 <!DOCTYPE html>
 <html lang="ht">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BM JN Multiservices</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    body {font-family:Arial,sans-serif;background:#f1f8f2;margin:0;color:#173b25}
-    header {background:#087d36;color:white;text-align:center;padding:25px}
-    main {max-width:500px;margin:25px auto;padding:15px}
-    .card {background:white;padding:20px;border-radius:12px;margin-bottom:18px}
-    input,button {width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border-radius:7px}
-    input {border:1px solid #bbb}
-    button {background:#087d36;color:white;border:0;font-weight:bold}
-    .hidden {display:none}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087b3c">
+<title>BM JN Multiservices</title>
+<link rel="manifest" href="manifest.json">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f8f4;color:#222}
+header{background:#087b3c;color:white;padding:25px 15px;text-align:center}
+header h1{margin:0}
+nav{background:white;padding:14px;text-align:center;position:sticky;top:0}
+nav a{color:#087b3c;text-decoration:none;font-weight:bold;margin:7px}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:white;padding:20px;margin-bottom:16px;border-radius:12px;box-shadow:0 2px 8px #0001}
+h2,h3{color:#087b3c}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:7px;font-size:16px}
+input,select{border:1px solid #bbb}
+button{background:#087b3c;color:white;border:0;font-weight:bold}
+button.secondary{background:#555}
+.hidden{display:none}
+.service{border-bottom:1px solid #ddd;padding:10px 0}
+.status{color:#087b3c;font-weight:bold}
+.contact{background:#087b3c;color:white;text-align:center;padding:22px;border-radius:12px}
+.contact a{color:white}
+footer{text-align:center;padding:20px}
+</style>
 </head>
 <body>
+
 <header>
-  <h1>BM JN Multiservices</h1>
-  <p>Tout sèvis ou bezwen sou entènèt</p>
+<h1>BM JN Multiservices</h1>
+<p>Tout sèvis ou bezwen sou entènèt!</p>
 </header>
 
+<nav>
+<a href="#accueil">Akèy</a>
+<a href="#services">Sèvis</a>
+<a href="#contact">Kontak</a>
+</nav>
+
 <main>
-  <div class="card" id="auth">
-    <h2>Kreye kont ou</h2>
-    <input id="name" placeholder="Non konplè">
-    <input id="email" type="email" placeholder="Adrès imel">
-    <input id="password" type="password" placeholder="Modpas">
-    <button onclick="signup()">Enskri</button>
+<section class="card" id="auth">
+<h2>Kreye kont ou</h2>
+<input id="name" placeholder="Non konplè">
+<input id="email" type="email" placeholder="Adrès imel">
+<input id="password" type="password" placeholder="Modpas">
+<button onclick="signup()">Enskri</button>
 
-    <hr>
-    <h2>Konekte</h2>
-    <input id="loginEmail" type="email" placeholder="Imèl">
-    <input id="loginPassword" type="password" placeholder="Modpas">
-    <button onclick="login()">Konekte</button>
-    <p id="message"></p>
-  </div>
+<hr>
+<h2>Konekte</h2>
+<input id="loginEmail" type="email" placeholder="Imèl">
+<input id="loginPassword" type="password" placeholder="Modpas">
+<button onclick="login()">Konekte</button>
+<p id="message"></p>
+</section>
 
-  <div class="card hidden" id="profile">
-    <h2>Byenveni!</h2>
-    <p id="userEmail"></p>
-    <h3>Sèvis nou yo</h3>
-    <p>Netflix • Recharge Méru • Kat vityèl</p>
-    <p>Free Fire • FIFA • Fòmasyon sou entènèt</p>
-    <button onclick="logout()">Dekonekte</button>
-  </div>
+<section class="card hidden" id="profile">
+<h2>Byenveni!</h2>
+<p id="userEmail"></p>
+<button onclick="logout()" class="secondary">Dekonekte</button>
+</section>
+
+<section class="card" id="accueil">
+<h2>Byenveni sou BM JN Multiservices</h2>
+<p>Tout sèvis dijital ou bezwen yo nan yon sèl kote.</p>
+</section>
+
+<section class="card" id="services">
+<h2>Sèvis nou yo</h2>
+<div class="service"><h3>Netflix ak lòt abònman</h3><p>Enfòmasyon sou sèvis abònman.</p></div>
+<div class="service"><h3>Kat vityèl</h3><p>Enfòmasyon sou sèvis kat vityèl.</p></div>
+<div class="service"><h3>Recharge Méru</h3><p>Sèvis rechaj kont Méru.</p></div>
+<div class="service"><h3>Free Fire ak FIFA</h3><p>Sèvis dijital pou jwèt videyo.</p></div>
+<div class="service"><h3>Fòmasyon sou entènèt</h3><p>Aprann nouvo konpetans dijital.</p></div>
+<div class="service"><h3>Pwomosyon sou rezo sosyal</h3><p>Facebook, TikTok ak Instagram.</p></div>
+</section>
+
+<section class="card">
+<h2>Voye yon demann sèvis</h2>
+<p>Konekte sou kont ou pou kapab voye yon demann.</p>
+<select id="serviceChoice">
+<option value="">Chwazi yon sèvis</option>
+<option>Netflix ak lòt abònman</option>
+<option>Recharge Méru</option>
+<option>Kat vityèl</option>
+<option>Free Fire ak FIFA</option>
+<option>Fòmasyon sou entènèt</option>
+<option>Pwomosyon sou rezo sosyal</option>
+</select>
+<button onclick="sendOrder()">Voye demann</button>
+<p id="orderMessage"></p>
+</section>
+
+<section class="card">
+<h2>Demann mwen yo</h2>
+<div id="orders">Konekte pou wè demann ou yo.</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Kontakte nou</h2>
+<p>WhatsApp: 56378090</p>
+<p>MonCash: 47778172</p>
+<p>NatCash: 40893823</p>
+<a href="https://wa.me/50956378090">Ekri nou sou WhatsApp</a>
+</section>
 </main>
+
+<footer>© 2027 BM JN Multiservices</footer>
 
 <script>
 const SUPABASE_URL =https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const SUPABASE_KEY =sb_publishable_TND_YLqN2-ky0zBGvBH41A__Z3h_PEO
 
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_URL, SUPABASE_KEY
 );
 
-async function signup() {
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-
-  const {error} = await db.auth.signUp({
-    email,
-    password,
-    options: {data: {full_name: name}}
-  });
-
-  document.getElementById("message").textContent =
-    error ? error.message : "Verify imel ou pou konfime kont ou.";
+function message(id,text){
+ document.getElementById(id).textContent=text;
 }
 
-async function login() {
-  const email = document.getElementById("loginEmail").value;
-  const password = document.getElementById("loginPassword").value;
-
-  const {data, error} = await db.auth.signInWithPassword({
-    email, password
-  });
-
-  document.getElementById("message").textContent =
-    error ? error.message : "Ou konekte avèk siksè!";
-  if (!error) showProfile(data.user);
+async function signup(){
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!name||!email||!password){
+  message("message","Tanpri ranpli tout chan yo.");
+  return;
+ }
+ message("message","Ap kreye kont ou...");
+ const {error}=await db.auth.signUp({
+  email,password,
+  options:{data:{full_name:name}}
+ });
+ message("message",error?error.message:"Verifye imel ou pou konfime kont lan.");
 }
 
-async function logout() {
-  await db.auth.signOut();
-  document.getElementById("profile").classList.add("hidden");
-  document.getElementById("auth").classList.remove("hidden");
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ message("message","Ap konekte...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){message("message",error.message);return;}
+ showProfile(data.user);
+ await loadOrders();
 }
 
-function showProfile(user) {
-  document.getElementById("auth").classList.add("hidden");
-  document.getElementById("profile").classList.remove("hidden");
-  document.getElementById("userEmail").textContent = user.email;
+async function logout(){
+ await db.auth.signOut();
+ document.getElementById("profile").classList.add("hidden");
+ document.getElementById("auth").classList.remove("hidden");
+ message("orders","Konekte pou wè demann ou yo.");
 }
 
-async function checkSession() {
-  const {data} = await db.auth.getSession();
-  if (data.session) showProfile(data.session.user);
+function showProfile(user){
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("profile").classList.remove("hidden");
+ message("userEmail",user.email);
+}
+
+async function sendOrder(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){message("orderMessage","Ou dwe konekte anvan.");return;}
+ const service=document.getElementById("serviceChoice").value;
+ if(!service){message("orderMessage","Chwazi yon sèvis.");return;}
+ const {error}=await db.from("Orders").insert({
+  User_id:user.id,
+  Service_name:service
+ });
+ if(error){message("orderMessage","Erè: "+error.message);return;}
+ message("orderMessage","Demann ou anrejistre avèk siksè!");
+ await loadOrders();
+}
+
+async function loadOrders(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user)return;
+ const {data,error}=await db.from("Orders")
+  .select("Service_name,Status,Created_at")
+  .order("Created_at",{ascending:false});
+ if(error){message("orders","Pa kapab chaje demann yo.");return;}
+ const area=document.getElementById("orders");
+ area.innerHTML="";
+ if(!data.length){area.textContent="Ou poko gen demann.";return;}
+ data.forEach(order=>{
+  const item=document.createElement("p");
+  item.textContent=order.Service_name+" — "+order.Status;
+  item.className="status";
+  area.appendChild(item);
+ });
+}
+
+async function checkSession(){
+ const {data:{session}}=await db.auth.getSession();
+ if(session){showProfile(session.user);await loadOrders();}
 }
 
 checkSession();
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+ });
+}
 </script>
 </body>
 </html>
