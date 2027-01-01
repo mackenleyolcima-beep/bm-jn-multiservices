@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BM JN Multiservices</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8f4;
+      color: #222;
+    }
+    header {
+      background: #087b3c;
+      color: white;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 10px; }
+    nav {
+      background: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: #087b3c;
+      text-decoration: none;
+      margin: 8px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+    .welcome, .service {
+      background: white;
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #00000012;
+    }
+    .service h3 { color: #087b3c; }
+    .contact {
+      background: #087b3c;
+      color: white;
+      padding: 24px;
+      text-align: center;
+      border-radius: 12px;
+    }
+    .contact a { color: white; }
+    footer {
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>BM JN Multiservices</h1>
+  <p>Byenveni sou sit entènèt nou an!</p>
+</header>
+
+<nav>
+  <a href="#accueil">Akèy</a>
+  <a href="#services">Sèvis nou yo</a>
+  <a href="#contact">Kontakte nou</a>
+</nav>
+
+<main>
+  <section class="welcome" id="accueil">
+    <h2>Tout sèvis ou bezwen yo yon sèl kote</h2>
+    <p>BM JN Multiservices la pou ede w jwenn sèvis dijital rapidman.</p>
+  </section>
+
+  <section id="services">
+    <h2>Sèvis nou yo</h2>
+
+    <div class="service">
+      <h3>Netflix ak lòt abònman</h3>
+      <p>Jwenn enfòmasyon sou sèvis abònman nou yo.</p>
+    </div>
+
+    <div class="service">
+      <h3>Kat Visa ak MasterCard vityèl</h3>
+      <p>Enfòmasyon sou sèvis kat vityèl ak acha sou entènèt.</p>
+    </div>
+
+    <div class="service">
+      <h3>Recharge Méru</h3>
+      <p>Sèvis rechaj pou kont Méru.</p>
+    </div>
+
+    <div class="service">
+      <h3>Free Fire ak FIFA</h3>
+      <p>Sèvis dijital pou jwèt videyo.</p>
+    </div>
+
+    <div class="service">
+      <h3>Fòmasyon sou entènèt</h3>
+      <p>Aprann nouvo konpetans dijital avèk nou.</p>
+    </div>
+
+    <div class="service">
+      <h3>Pwomosyon sou rezo sosyal</h3>
+      <p>Facebook, TikTok ak Instagram.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Kontakte nou</h2>
+    <p>WhatsApp: 56378090</p>
+    <p>MonCash: 47778172</p>
+    <p>NatCash: 40893823</p>
+    <a href="https://wa.me/50956378090">Ekri nou sou WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  © 2026 BM JN Multiservices
+</footer>
+
+</body>
+</html>
